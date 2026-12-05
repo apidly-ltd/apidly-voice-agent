@@ -13,7 +13,7 @@
   "main": "src/index.js",
   "scripts": {
     "start": "node --env-file-if-exists=.env src/index.js",
-    "test": "node --test test/",
+    "test": "node --test test/call.test.mjs test/units.test.mjs",
     "simulate": "node scripts/simulate.mjs",
     "chat": "node scripts/chat.mjs",
     "mock-llm": "node scripts/mock-llm.mjs"
