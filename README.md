@@ -1,5 +1,10 @@
 # Apidly voice agent
 
+[![CI](https://github.com/apidly-ltd/apidly-voice-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/apidly-ltd/apidly-voice-agent/actions/workflows/ci.yml)
+[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/apidly-ltd/apidly-voice-agent/badge)](https://securityscorecards.dev/viewer/?uri=github.com/apidly-ltd/apidly-voice-agent)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](./LICENSE)
+[![Docs](https://img.shields.io/badge/docs-apidly.com-informational)](https://apidly.com/docs)
+
 A phone line that answers like a person, books like a receptionist, and knows what each call costs.
 
 It is a real-time voice agent on **Twilio ConversationRelay**. The model is an **open-weight LLM
