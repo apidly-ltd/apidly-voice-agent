@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Voice agent: live calls and spend</title>
+<link rel="stylesheet" href="/dashboard.css">
+</head>
+<body>
+<header>
+  <h1 id="biz">Voice agent</h1>
+  <p class="sub">Model <b id="model">-</b> <span id="warm" class="pill">-</span></p>
+  <form id="auth" hidden>
+    <label>Dashboard token <input id="token" type="password" autocomplete="off"></label>
+    <button>Open</button>
+  </form>
+</header>
+<main>
+  <section class="meters">
+    <div class="meter"><h2>Today (estimate)</h2><p class="big"><span id="dayUsd">$0</span> <small>of <span id="dayLimit">-</span></small></p><div class="bar"><i id="dayBar"></i></div><p class="muted"><span id="calls">0</span> calls</p></div>
+    <div class="meter"><h2>This month (estimate)</h2><p class="big"><span id="monthUsd">$0</span> <small>of <span id="monthLimit">-</span></small></p><div class="bar"><i id="monthBar"></i></div><p class="muted" id="limits"></p></div>
+  </section>
+  <section>
+    <h2>Live call</h2>
+    <div id="active" class="muted">No call right now.</div>
+    <ol id="transcript" class="transcript"></ol>
+  </section>
+  <section class="two">
+    <div><h2>Bookings</h2><ul id="bookings" class="list"></ul></div>
+    <div><h2>Messages</h2><ul id="messages" class="list"></ul></div>
+  </section>
+  <section>
+    <h2>Recent calls</h2>
+    <table><thead><tr><th>Started (UTC)</th><th>Caller</th><th>Length</th><th>Model turns</th><th>Model time</th><th>Cost (est.)</th><th>Outcome</th></tr></thead><tbody id="recent"></tbody></table>
+  </section>
+</main>
+<footer class="muted">Estimates use the rates in your settings. The endpoint's own monthly spending cap on Apidly is the second limit.</footer>
+<script src="/dashboard.js"></script>
+</body>
+</html>

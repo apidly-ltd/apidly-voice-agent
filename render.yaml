@@ -1,0 +1,35 @@
+# Render blueprint (optional). Any platform with HTTPS and WebSockets works.
+# Use an always-on instance: Twilio's webhook times out if the server is asleep.
+services:
+  - type: web
+    name: apidly-voice-agent
+    runtime: docker
+    plan: starter
+    healthCheckPath: /healthz
+    disk:
+      name: data
+      mountPath: /app/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PUBLIC_URL
+        sync: false
+      - key: TWILIO_ACCOUNT_SID
+        sync: false
+      - key: TWILIO_AUTH_TOKEN
+        sync: false
+      - key: LLM_BASE_URL
+        sync: false
+      - key: LLM_API_KEY
+        sync: false
+      - key: LLM_MODEL
+        value: Qwen/Qwen3-8B
+      - key: HUMAN_PHONE
+        sync: false
+      - key: DASHBOARD_TOKEN
+        generateValue: true
+      - key: BUDGET_DAILY_USD
+        value: "5"
+      - key: BUDGET_MONTHLY_USD
+        value: "50"

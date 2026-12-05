@@ -1,0 +1,22 @@
+{
+  "name": "apidly-voice-agent",
+  "version": "0.1.0",
+  "description": "Phone voice agent on Twilio ConversationRelay whose model is an open-weight LLM on your own Apidly serverless endpoint, with a spend guard.",
+  "license": "Apache-2.0",
+  "author": "APIDLY LTD <hello@apidly.com>",
+  "homepage": "https://apidly.com",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/index.js",
+    "test": "node --test test/",
+    "simulate": "node scripts/simulate.mjs",
+    "chat": "node scripts/chat.mjs",
+    "mock-llm": "node scripts/mock-llm.mjs"
+  },
+  "keywords": ["twilio", "conversationrelay", "voice-agent", "vllm", "open-source-llm", "apidly"]
+}

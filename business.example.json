@@ -1,0 +1,31 @@
+{
+  "name": "Riverside Bike Repair",
+  "agentName": "Robin",
+  "greeting": "Thanks for calling Riverside Bike Repair, this is Robin, the shop's assistant. I can book a repair, check a time, or take a message. How can I help?",
+  "timezone": "Europe/London",
+  "address": "12 Riverside Walk, next to the footbridge",
+  "phoneHuman": "the workshop",
+  "hours": {
+    "mon": ["09:00", "18:00"],
+    "tue": ["09:00", "18:00"],
+    "wed": ["09:00", "18:00"],
+    "thu": ["09:00", "19:00"],
+    "fri": ["09:00", "18:00"],
+    "sat": ["10:00", "16:00"],
+    "sun": null
+  },
+  "slotMinutes": 30,
+  "bookingDaysAhead": 7,
+  "services": [
+    { "id": "puncture", "name": "Puncture repair", "minutes": 30, "price": "15 pounds, inner tube included" },
+    { "id": "service", "name": "Full service", "minutes": 60, "price": "65 pounds, parts extra" },
+    { "id": "brakes", "name": "Brake adjustment", "minutes": 30, "price": "20 pounds per wheel" },
+    { "id": "ebike", "name": "E-bike check", "minutes": 60, "price": "45 pounds" }
+  ],
+  "faqs": [
+    { "q": "Do you fix e-bikes?", "a": "Yes, most brands. Battery repairs go to the maker." },
+    { "q": "Do I need to book?", "a": "Punctures can be walked in. Services need a booking." },
+    { "q": "Payment", "a": "Card or cash, paid when you collect the bike." },
+    { "q": "Same-day", "a": "Punctures and brake adjustments are usually same day. A full service takes up to two working days." }
+  ]
+}

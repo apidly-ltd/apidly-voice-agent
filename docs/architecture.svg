@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" font-family="Inter, system-ui, -apple-system, Segoe UI, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker>
+    <style>
+      .box{fill:#ffffff;stroke:#cbd5e1;stroke-width:1.5}
+      .t{font-size:17px;font-weight:700;fill:#0f172a}
+      .s{font-size:13px;fill:#334155}
+      .m{font-size:12px;fill:#64748b}
+      .l{stroke:#475569;stroke-width:1.6;fill:none;marker-end:url(#a)}
+      .lbl{font-size:12px;fill:#0f172a;font-weight:600}
+      .chip{fill:#f1f5f9;stroke:#e2e8f0}
+    </style>
+  </defs>
+  <rect width="1200" height="680" fill="#f8fafc"/>
+  <text x="40" y="44" font-size="22" font-weight="800" fill="#0f172a">Apidly voice agent: architecture</text>
+  <text x="40" y="68" class="m">Twilio does the voice. An open-weight model on your own Apidly serverless endpoint does the thinking. A spend guard sits in front of every cost.</text>
+
+  <!-- Caller -->
+  <rect x="40" y="250" width="150" height="110" rx="14" class="box"/>
+  <text x="115" y="292" text-anchor="middle" class="t">Caller</text>
+  <text x="115" y="314" text-anchor="middle" class="s">any phone</text>
+  <text x="115" y="334" text-anchor="middle" class="m">PSTN call</text>
+
+  <!-- Twilio -->
+  <rect x="250" y="140" width="250" height="330" rx="14" class="box" stroke="#f22f46"/>
+  <rect x="250" y="140" width="250" height="40" rx="14" fill="#f22f46"/>
+  <rect x="250" y="164" width="250" height="16" fill="#f22f46"/>
+  <text x="375" y="167" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">Twilio</text>
+  <text x="270" y="210" class="s" font-weight="700">Phone number + Voice</text>
+  <text x="270" y="244" class="s" font-weight="700">ConversationRelay</text>
+  <text x="270" y="264" class="m">speech-to-text, text-to-speech</text>
+  <text x="270" y="282" class="m">turn-taking, interruptions</text>
+  <text x="270" y="300" class="m">keypad (DTMF)</text>
+  <text x="270" y="336" class="s" font-weight="700">&lt;Connect action&gt;</text>
+  <text x="270" y="356" class="m">after the session: transfer</text>
+  <text x="270" y="374" class="m">to a person (&lt;Dial&gt;) or hang up</text>
+  <text x="270" y="410" class="s" font-weight="700">Messaging API</text>
+  <text x="270" y="430" class="m">booking confirmation by SMS</text>
+
+  <!-- Agent -->
+  <rect x="580" y="110" width="300" height="420" rx="14" class="box" stroke="#0f172a"/>
+  <text x="730" y="142" text-anchor="middle" class="t">Voice agent server</text>
+  <text x="730" y="162" text-anchor="middle" class="m">Node 22, no dependencies, Apache-2.0</text>
+  <rect x="600" y="178" width="260" height="70" rx="10" class="chip"/>
+  <text x="614" y="200" class="s" font-weight="700">Call session</text>
+  <text x="614" y="218" class="m">streams tokens as they arrive, hides tool</text>
+  <text x="614" y="234" class="m">tags, keeps only what the caller heard</text>
+  <rect x="600" y="258" width="260" height="70" rx="10" class="chip"/>
+  <text x="614" y="280" class="s" font-weight="700">Spend guard</text>
+  <text x="614" y="298" class="m">per call, per caller, per day, per month;</text>
+  <text x="614" y="314" class="m">checked before every call and model turn</text>
+  <rect x="600" y="338" width="260" height="70" rx="10" class="chip"/>
+  <text x="614" y="360" class="s" font-weight="700">Tools</text>
+  <text x="614" y="378" class="m">availability, booking, message,</text>
+  <text x="614" y="394" class="m">transfer, end call (business.json)</text>
+  <rect x="600" y="418" width="260" height="96" rx="10" class="chip"/>
+  <text x="614" y="440" class="s" font-weight="700">Fallbacks without the model</text>
+  <text x="614" y="458" class="m">endpoint paused or slow, budget used:</text>
+  <text x="614" y="474" class="m">scripted message-taker; cold start:</text>
+  <text x="614" y="490" class="m">worker warmed during the greeting,</text>
+  <text x="614" y="506" class="m">"one moment" instead of silence</text>
+
+  <!-- Apidly -->
+  <rect x="950" y="170" width="210" height="300" rx="14" class="box" stroke="#16a34a"/>
+  <rect x="950" y="170" width="210" height="40" rx="14" fill="#16a34a"/>
+  <rect x="950" y="194" width="210" height="16" fill="#16a34a"/>
+  <text x="1055" y="197" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">Apidly endpoint</text>
+  <text x="966" y="236" class="s" font-weight="700">vLLM, open-weight model</text>
+  <text x="966" y="254" class="m">e.g. Qwen3 8B, your choice</text>
+  <text x="966" y="286" class="s" font-weight="700">OpenAI-compatible API</text>
+  <text x="966" y="304" class="m">/chat/completions, streamed</text>
+  <text x="966" y="336" class="s" font-weight="700">Serverless</text>
+  <text x="966" y="354" class="m">scale to zero, min/max workers,</text>
+  <text x="966" y="370" class="m">per-second billing</text>
+  <text x="966" y="402" class="s" font-weight="700">Monthly spending cap</text>
+  <text x="966" y="420" class="m">pauses the endpoint at the cap</text>
+  <text x="966" y="452" class="m">X-Session-Id: one worker per call</text>
+
+  <!-- Arrows -->
+  <path d="M190 290 H250" class="l"/>
+  <path d="M250 320 H190" class="l"/>
+  <text x="196" y="280" class="m">voice</text>
+
+  <path d="M500 200 C540 200 540 190 580 190" class="l"/>
+  <text x="506" y="186" class="lbl">1 /twiml</text>
+  <path d="M500 256 H580" class="l"/>
+  <path d="M580 280 H500" class="l"/>
+  <text x="506" y="250" class="lbl">2 /relay</text>
+  <text x="506" y="298" class="m">WSS:</text>
+  <text x="506" y="312" class="m">events,</text><text x="506" y="326" class="m">tokens</text>
+  <path d="M580 350 C540 350 540 350 500 350" class="l"/>
+  <text x="506" y="344" class="lbl">3 /action</text>
+  <path d="M600 400 C560 420 540 420 500 420" class="l"/>
+  <text x="508" y="446" class="m">SMS</text>
+
+  <path d="M880 230 H950" class="l"/>
+  <path d="M950 262 H880" class="l"/>
+  <text x="884" y="222" class="lbl">HTTPS, SSE</text>
+  <text x="884" y="282" class="m">streamed</text>
+  <text x="884" y="296" class="m">tokens</text>
+
+  <!-- footer chips -->
+  <rect x="40" y="570" width="1120" height="70" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="60" y="598" class="s" font-weight="700">Security</text>
+  <text x="60" y="618" class="m">X-Twilio-Signature checked on the webhook and the WebSocket handshake · endpoint-bound invoke-only Apidly key · ledger stores no full phone numbers · dashboard behind a token</text>
+  <text x="60" y="634" class="m">Local tests need no account: mock ConversationRelay client + mock OpenAI-compatible model (npm test, npm run simulate)</text>
+</svg>
