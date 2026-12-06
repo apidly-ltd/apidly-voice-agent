@@ -5,6 +5,8 @@
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](./LICENSE)
 [![Docs](https://img.shields.io/badge/docs-apidly.com-informational)](https://apidly.com/docs)
 
+**Quickstart (no accounts, no dependencies, Node 22+):** `git clone https://github.com/apidly-ltd/apidly-voice-agent && cd apidly-voice-agent && npm test && npm run simulate`
+
 A phone line that answers like a person, books like a receptionist, and knows what each call costs.
 
 It is a real-time voice agent on **Twilio ConversationRelay**. The model is an **open-weight LLM
@@ -127,3 +129,8 @@ memory (last 5 calls) and are never written to disk; the dashboard needs a token
 ## License
 
 Apache-2.0. Copyright 2026 APIDLY LTD. Built for the Twilio Voice AI Hackathon (Dec 2026 - Jan 2027).
+
+<!-- apidly-family -->
+---
+
+Part of [Apidly](https://apidly.com) by APIDLY LTD. Docs: [apidly.com/docs](https://apidly.com/docs). More open source: [CLI](https://github.com/apidly-ltd/apidly-cli) · [examples](https://github.com/apidly-ltd/apidly-examples) · [GPU benchmarks](https://github.com/apidly-ltd/apidly-gpu-benchmarks) · [LangChain, LlamaIndex, Vercel AI SDK](https://github.com/apidly-ltd/apidly-integrations) · [JavaScript SDK](https://github.com/apidly-ltd/apidly-js) · [MCP server](https://github.com/apidly-ltd/apidly-mcp) · [Python SDK](https://github.com/apidly-ltd/apidly-python) · [GPU budget desk](https://github.com/apidly-ltd/gpu-budget-desk) · [n8n node](https://github.com/apidly-ltd/n8n-nodes-apidly) · [GitHub Action](https://github.com/apidly-ltd/setup-apidly) · [Terraform provider](https://github.com/apidly-ltd/terraform-provider-apidly).

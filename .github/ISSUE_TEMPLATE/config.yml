@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation
+    url: https://apidly.com/docs
+    about: Guides and the API reference.
+  - name: Account or billing question
+    url: https://apidly.com
+    about: For anything about your account, balance or servers, use the console or write to hello@apidly.com.
+  - name: Security vulnerability
+    url: https://github.com/apidly-ltd/apidly-voice-agent/security/policy
+    about: Do not open a public issue; follow the security policy.
