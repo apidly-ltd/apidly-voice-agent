@@ -53,7 +53,7 @@ a clinic front desk, a garage or a plumber.
 Node 22 or newer. There are no dependencies to install.
 
 ```bash
-npm test              # 31 tests: WebSocket framing, signatures, spend guard, tools, full calls
+npm test              # 36 tests: WebSocket framing, signatures, spend guard, tools, full calls
 npm run simulate      # a whole booking call: mock model <- agent -> mock ConversationRelay
 node scripts/simulate.mjs --cold       # endpoint scaled to zero: 503 + Retry-After, agent fills the wait
 node scripts/simulate.mjs --paused     # endpoint paused by its spending cap: agent takes a message
@@ -88,7 +88,9 @@ paused endpoint. The mock Twilio side (`scripts/mock-relay.mjs`) speaks the Conv
    `PUBLIC_URL`, the model settings and `DASHBOARD_TOKEN`.
 3. **Twilio.** Buy a voice number. Under *Voice configuration > A call comes in*, choose *Webhook*,
    `https://YOUR-SERVER/twiml`, HTTP POST. ConversationRelay needs an upgraded (not trial) account.
-4. Call the number.
+4. Run `npm run doctor` (with your `.env`): it checks the settings, that the server answers on `PUBLIC_URL`, that the
+   endpoint serves `LLM_MODEL` (and tells a paused endpoint from a cold start), and warns about default price rates.
+5. Call the number.
 
 ## Tool calling: two modes
 
@@ -113,6 +115,7 @@ For Qwen3 models the agent sends `chat_template_kwargs: {"enable_thinking": fals
 | `src/business.js` | opening hours, free slots, bookings, messages; tool definitions |
 | `src/prompt.js` | system prompt written for speech |
 | `src/twilio.js` | `X-Twilio-Signature` check, TwiML, SMS |
+| `src/doctor.js` | pre-flight check behind `npm run doctor` |
 | `src/ws.js` | small RFC 6455 WebSocket server (no dependencies) |
 
 ## Security

@@ -13,9 +13,10 @@
   "main": "src/index.js",
   "scripts": {
     "start": "node --env-file-if-exists=.env src/index.js",
-    "test": "node --test test/call.test.mjs test/units.test.mjs",
+    "test": "node --test test/call.test.mjs test/units.test.mjs test/doctor.test.mjs",
     "simulate": "node scripts/simulate.mjs",
     "chat": "node scripts/chat.mjs",
+    "doctor": "node --env-file-if-exists=.env scripts/doctor.mjs",
     "mock-llm": "node scripts/mock-llm.mjs"
   },
   "keywords": ["twilio", "conversationrelay", "voice-agent", "vllm", "open-source-llm", "apidly"]
