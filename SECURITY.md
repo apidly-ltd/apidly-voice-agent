@@ -14,7 +14,7 @@ Please do not open a public issue for a vulnerability. We aim to reply within 3 
   every model turn. The model gets no tool that can change a limit. The Apidly endpoint's monthly spending cap
   is a second, server-side limit.
 - **Least-privilege model key.** Use an Apidly API key limited to one endpoint (`apidly api-keys create
-  --endpoint ID`): it can only call that endpoint and cannot read or change anything else.
+  voice-agent --endpoint ID`): it can only call that endpoint and cannot read or change anything else.
 - **Caller data.** The spend ledger stores a hash of the caller's number for the per-caller limit and only the
   last four digits for display. Transcripts are kept in memory for the last 5 calls (for the dashboard) and are
   never written to disk. Bookings and messages are stored in `data/` because that is their purpose; protect

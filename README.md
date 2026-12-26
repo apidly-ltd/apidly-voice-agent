@@ -79,7 +79,7 @@ paused endpoint. The mock Twilio side (`scripts/mock-relay.mjs`) speaks the Conv
    apidly endpoints create --model Qwen/Qwen3-8B --min-workers 0 --max-workers 1 --dry-run   # prices it, creates nothing
    apidly endpoints create --model Qwen/Qwen3-8B --min-workers 0 --max-workers 1
    apidly endpoints update EPN_ID --monthly-cap 50
-   apidly api-keys create --endpoint EPN_ID          # an invoke-only key for this endpoint only
+   apidly api-keys create voice-agent --endpoint EPN_ID          # an invoke-only key for this endpoint only
    ```
 
    The base URL is `https://apidly.com/api/v1/endpoints/EPN_ID/openai/v1`. `curl -H "Authorization: Bearer KEY"
